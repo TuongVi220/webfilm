@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CinemaStage - Đặt vé xem phim</title>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="styless.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="container nav-wrap">
+            <a href="#" class="logo" id="logo">CINEMA<span>STAGE</span></a>
+            <nav class="main-nav">
+                <a class="active" href="#" onclick="showSection('home-section')">Phim</a>
+                <a href="#">Rạp</a>
+                <a href="#">Khuyến mãi</a>
+            </nav>
+            <div class="header-actions">
+                <div class="search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Tìm kiếm phim...">
+                </div>
+                <button class="btn btn-danger">Tài khoản</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. TRANG CHỦ (HÌNH 1) -->
+        <section id="home-section" class="app-section">
+            <div class="hero">
+                <div class="hero-overlay"></div>
+                <img class="hero-bg" src="https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?q=80&w=2070" alt="">
+                <div class="container hero-content">
+                    <div class="movie-tag">PHIM BOM TẤN</div>
+                    <h1>THÀNH PHỐ VÔ TẬN:<br>KHỞI NGUYÊN</h1>
+                    <p>Trong một tương lai nơi ký ức có thể được mua bán, thám tử tư phát hiện âm mưu đen tối xóa sổ lịch sử nhân loại.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary"><i class="fa-solid fa-play"></i> Xem Trailer</button>
+                        <button class="btn btn-dark"><i class="fa-solid fa-ticket"></i> Đặt Vé Ngay</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container section">
+                <div class="section-head">
+                    <h2>Phim đang chiếu</h2>
+                    <a href="#">Xem tất cả →</a>
+                </div>
+                <div id="nowShowingList" class="movie-grid"></div>
+            </div>
+
+            <div class="container promo-wrap">
+                <div class="promo-left">
+                    <div class="promo-content">
+                        <h3>THÀNH VIÊN VIP NHẬN NGAY ƯU ĐÃI</h3>
+                        <p>Giảm ngay 20% cho mỗi vé khi đăng ký thẻ thành viên.</p>
+                        <button class="btn btn-light">Khám phá ngay</button>
+                    </div>
+                    <div class="promo-circle"><i class="fa-solid fa-film"></i></div>
+                </div>
+                <div class="promo-right">
+                    <h4>Combo Bắp Nước Tiết Kiệm 30%</h4>
+                    <p>Áp dụng suất chiếu trước 12h trưa.</p>
+                    <a href="#">Chi tiết →</a>
+                </div>
+            </div>
+
+            <div class="container section">
+                <h2>Phim sắp chiếu</h2>
+                <div id="comingSoonList" class="movie-grid compact"></div>
+            </div>
+        </section>
+
+        <!-- 2. CHỌN GHẾ (HÌNH 3) -->
+        <section id="booking-section" class="app-section container hidden">
+            <div class="booking-container">
+                <div class="seat-map-side">
+                    <div class="screen-label">MÀN HÌNH</div>
+                    <div id="seatGrid" class="seat-grid"></div>
+                    <div class="legend">
+                        <div class="item"><span class="s-box"></span> Thường</div>
+                        <div class="item"><span class="s-box vip"></span> VIP</div>
+                        <div class="item"><span class="s-box selected"></span> Đang chọn</div>
+                        <div class="item"><span class="s-box taken">X</span> Đã đặt</div>
+                    </div>
+                </div>
+                
+                <aside class="booking-sidebar" id="bookingSummary"></aside>
+            </div>
+        </section>
+
+        <!-- 3. THÀNH CÔNG (HÌNH 4) -->
+        <section id="success-section" class="app-section container hidden">
+            <div class="success-page">
+                <div class="check-icon"><i class="fa-solid fa-circle-check"></i></div>
+                <h2>Thanh toán thành công!</h2>
+                <p>Cảm ơn bạn đã lựa chọn Cinema Stage. Vé điện tử đã sẵn sàng.</p>
+                
+                <div class="ticket-result">
+                    <div class="ticket-main-info" id="finalTicketInfo"></div>
+                    <div class="ticket-payment-info" id="finalPaymentInfo"></div>
+                </div>
+                <div class="success-actions">
+                    <button class="btn btn-primary"><i class="fa-solid fa-download"></i> Tải về vé máy</button>
+                    <button class="btn btn-dark" onclick="location.reload()">Quay lại trang chủ</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL CHI TIẾT (HÌNH 2) -->
+    <div id="movieDetailModal" class="detail-modal">
+        <div class="detail-backdrop" onclick="closeModal()"></div>
+        <div class="detail-panel">
+            <button class="close-btn" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+            <div class="detail-hero">
+                <img id="detCover" src="" class="det-bg">
+                <div class="det-overlay"></div>
+                <div class="det-content">
+                    <div class="det-top">
+                        <img id="detPoster" src="" class="det-poster">
+                        <div class="det-info">
+                            <div class="det-meta"><span id="detAge" class="pill red"></span> <span id="detTime"></span> <span class="pill gold"><i class="fa-solid fa-star"></i> <span id="detImdb"></span></span></div>
+                            <h2 id="detTitle"></h2>
+                            <p id="detGenre" class="text-muted"></p>
+                            <div class="det-btns">
+                                <button class="btn btn-dark"><i class="fa-solid fa-play"></i> Xem Trailer</button>
+                                <button class="btn btn-primary">Đặt vé ngay</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="det-bottom">
+                        <div class="det-left">
+                            <h3>Nội dung phim</h3>
+                            <p id="detDesc"></p>
+                            <div class="credits">
+                                <div><h4>ĐẠO DIỄN</h4><p id="detDirector"></p></div>
+                                <div><h4>DIỄN VIÊN</h4><p id="detCast"></p></div>
+                            </div>
+                            <h3>Lịch chiếu</h3>
+                            <div id="detSchedule"></div>
+                        </div>
+                        <aside class="det-right">
+                            <h3>Thông tin</h3>
+                            <div class="info-row"><span>Khởi chiếu</span><b id="detDate"></b></div>
+                            <div class="info-row"><span>Ngôn ngữ</span><b id="detLang"></b></div>
+                            <div class="info-row"><span>Định dạng</span><b id="detFormat"></b></div>
+                            <div id="detRelated" class="related-list"></div>
+                        </aside>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="t4.js"></script>
+</body>
+</html>
